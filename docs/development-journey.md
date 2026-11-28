@@ -31,6 +31,27 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - What I would explain to a classmate: We need a JWT secret so login tokens can be signed securely, and the password is never returned in the response
 
 ## M2 · The question bank
+- Dates worked: November 29, 2026 · Time spent: 2 hours
+- Goal: Add paged and searchable lists, questions with choices inside a question set, a cover picture upload, and the rule that a set used by a game is frozen.
+- What I built:
+  - Migration add-question-bank-columns (question_sets.picture and questions.position) and the demo-question-order seeder
+  - Models Question and Choice
+  - GET /question-sets and GET /users with paging, search and an allow-listed sort in a { data, meta } envelope
+  - GET /question-sets/:id?include=questions
+  - GET and POST /question-sets/:id/questions, and GET, PATCH and DELETE /question-sets/:id/questions/:questionId
+  - PUT /question-sets/:id/cover (one PNG or JPEG, at most 1 MB, named by the server)
+  - Postman collection grown to 82 requests (folder "4 - Question bank")
+- Evidence: https://github.com/janaisahda-cmd/library-mayhem-api/pull/8 · 4074893 · 7754c9e
+- Problem I hit:
+  - After GET /question-sets started returning { data, meta }, my old Postman test still expected a plain array, so check line I failed.
+  - git diff opened a pager (less), so my terminal looked frozen and Ctrl+C did nothing.
+- How I solved it:
+  - I rewrote that Postman test to check data and meta, and I added tests for paging, search, a bad sort, include, the upload and the frozen set. Then line I passed again.
+  - I pressed q to leave the pager and ran git config core.pager cat so it does not happen again.
+- Decision I made and why: I kept the right answer in questions.correct_choice_id, as my Week 10 database already had it, and the server sets each choice label (A to D) and each question position, so a client cannot choose them. A set that a game uses is frozen (409 SET_IN_USE). The cost is that a host must make a new set to change questions that a game already used.
+- Changes to my design set: I added the position column to questions and the picture column to question_sets, and I added the nested question endpoints, the cover upload endpoint, and the paging, search and sort parameters on the list endpoints.
+- What I would explain to a classmate: ?sort= must be on a fixed list because a column name cannot be passed as a safe SQL parameter, and a question with its choices is saved in one transaction so it is saved all together or not at all.
+- AI tools: I used AI assistants (Grok and Claude) to explain the steps and to review my code. I pasted, ran and tested each file myself, and I can explain every file.
 
 ## M3 · Gameplay
 
