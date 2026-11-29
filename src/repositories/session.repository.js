@@ -32,6 +32,14 @@ function countPlayers(sessionId) {
   return Player.count({ where: { session_id: sessionId } });
 }
 
+// Every player of one game, best score first.
+function findPlayersBySession(sessionId) {
+  return Player.findAll({
+    where: { session_id: sessionId },
+    order: [['score', 'DESC'], ['nickname', 'ASC']],
+  });
+}
+
 module.exports = {
   findByCode,
   findById,
@@ -40,4 +48,5 @@ module.exports = {
   findPlayer,
   createPlayer,
   countPlayers,
+  findPlayersBySession,
 };

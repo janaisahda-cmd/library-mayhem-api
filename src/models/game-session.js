@@ -37,6 +37,14 @@ module.exports = (sequelize, DataTypes) =>
         allowNull: false,
         defaultValue: 0,
       },
+      current_position: {
+        type: DataTypes.INTEGER,
+        allowNull: true,
+      },
+      question_started_at: {
+        type: DataTypes.DATE,
+        allowNull: true,
+      },
       created_at: {
         type: DataTypes.DATE,
         allowNull: false,

@@ -28,6 +28,19 @@ function findOne(setId, questionId) {
   });
 }
 
+// The question at one position of a set (1, 2, 3 ...), with its choices.
+function findByPosition(setId, position) {
+  return Question.findOne({
+    where: { set_id: setId, position },
+    include: WITH_CHOICES,
+    order: [CHOICE_ORDER],
+  });
+}
+
+function countBySet(setId) {
+  return Question.count({ where: { set_id: setId } });
+}
+
 // A question and its choices are saved all together or not at all.
 function createWithChoices(setId, fields, choices, correctIndex) {
   return sequelize.transaction(async (t) => {
@@ -76,6 +89,8 @@ function removeAndRenumber(question) {
 module.exports = {
   findPage,
   findOne,
+  findByPosition,
+  countBySet,
   createWithChoices,
   update,
   removeAndRenumber,
