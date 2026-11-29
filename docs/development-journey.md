@@ -54,6 +54,22 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - AI tools: I used AI assistants (Grok and Claude) to explain the steps and to review my code. I pasted, ran and tested each file myself, and I can explain every file.
 
 ## M3 · Gameplay
+- Dates worked: November 2026
+- Goal: Host starts a game, players answer, someone completes, /results lists them
+- What I built:
+  - Session status LOBBY → ACTIVE → CLOSED
+  - GET current question, POST answers, leaderboard
+  - A player is completed when they answered every question (finished_at)
+  - Postman flow: add question → start → answer → close → /results shows completed player
+- Evidence: feature/gameplay · npm run check lines I and J green
+- Problem I hit:
+  - Host start returned 409 SET_HAS_NO_QUESTIONS because the collection created a game before any question existed
+- How I solved it:
+  - Inserted a create-question request before "Host creates a game"
+  - Added play requests (get question, answer) so a player completes before close
+- Decision I made and why: One question in the test set is enough to prove completion; scoring uses the server clock
+- Changes to my design set: none required for this fix
+- What I would explain to a classmate: The server rejects ACTIVE if the set has zero questions; completion is finished_at when all questions are answered
 
 ## M4 · Automated tests and server preparation
 
