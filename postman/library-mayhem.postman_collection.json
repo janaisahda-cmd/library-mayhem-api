@@ -1644,6 +1644,41 @@
           }
         },
         {
+          "name": "Host adds question 1 before starting: 201",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set(\"questionId\", j.id || j.question_id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question_text\": \"Which desk lends books?\",\n  \"time_limit_seconds\": 20,\n  \"choices\": [\n    {\n      \"text\": \"Circulation desk\",\n      \"is_correct\": true\n    },\n    {\n      \"text\": \"Reading room\"\n    },\n    {\n      \"text\": \"Archive\"\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/question-sets/{{setId}}/questions",
+            "description": "Ensures the set is not empty before Host starts the game"
+          }
+        },
+        {
           "name": "Host creates a game: 201 in the LOBBY",
           "event": [
             {
