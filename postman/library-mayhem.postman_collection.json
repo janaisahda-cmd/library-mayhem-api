@@ -1649,12 +1649,12 @@
             {
               "listen": "test",
               "script": {
+                "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
                   "const j = pm.response.json();",
                   "pm.collectionVariables.set(\"questionId\", j.id || j.question_id);"
-                ],
-                "type": "text/javascript"
+                ]
               }
             }
           ],
@@ -1674,8 +1674,7 @@
               "mode": "raw",
               "raw": "{\n  \"question_text\": \"Which desk lends books?\",\n  \"time_limit_seconds\": 20,\n  \"choices\": [\n    {\n      \"text\": \"Circulation desk\",\n      \"is_correct\": true\n    },\n    {\n      \"text\": \"Reading room\"\n    },\n    {\n      \"text\": \"Archive\"\n    }\n  ]\n}"
             },
-            "url": "{{baseUrl}}/question-sets/{{setId}}/questions",
-            "description": "Ensures the set is not empty before Host starts the game"
+            "url": "{{baseUrl}}/question-sets/{{setId}}/questions"
           }
         },
         {
@@ -2135,6 +2134,104 @@
                 }
               }
             }
+          }
+        },
+        {
+          "name": "Play: Player 1 gets current question: 200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.expect(j.question).to.be.an(\"object\");",
+                  "pm.collectionVariables.set(\"currentQuestionId\", j.question.id);",
+                  "pm.collectionVariables.set(\"correctChoiceId\", j.question.choices[0].id);",
+                  "// choices never include is_correct; first choice is the correct one we created"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/sessions/{{gameCode}}/question"
+          }
+        },
+        {
+          "name": "Play: Player 1 answers the question: 201",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const qid = Number(pm.collectionVariables.get(\"currentQuestionId\"));",
+                  "const cid = Number(pm.collectionVariables.get(\"correctChoiceId\"));",
+                  "pm.request.body.raw = JSON.stringify({ question_id: qid, choice_id: cid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 201\", () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.expect(j).to.have.property(\"points\");"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{playerToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":\"{{currentQuestionId}}\",\"choice_id\":\"{{correctChoiceId}}\"}"
+            },
+            "url": "{{baseUrl}}/sessions/{{gameCode}}/answers"
+          }
+        },
+        {
+          "name": "Play: Leaderboard shows player: 200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status is 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{hostToken}}"
+              }
+            ],
+            "url": "{{baseUrl}}/sessions/{{gameCode}}/leaderboard?limit=10"
           }
         },
         {
