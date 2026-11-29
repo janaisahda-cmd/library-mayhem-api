@@ -102,3 +102,11 @@ All demo accounts use the password DemoPass123.
 | 2099-1004 | PLAYER |
 | 2099-1005 | PLAYER |
 | 2099-1099 | PLAYER |
+
+## Scoring and completion
+
+- The server measures the time. An answer carries only question_id and choice_id.
+- Stars for one answer: wrong or late is 0. Correct is 5 stars at the start of the time limit, one star less for every fifth of the limit that passes, and never below 1. Example: a limit of 60 seconds and a correct answer at 12 seconds gives 4 stars.
+- A player is completed when every question of the set has an answer. Only completed players get a rank in /results.
+- Players with the same score share a rank: 1, 2, 2, 4.
+- Game status values: LOBBY, ACTIVE, CLOSED. The host starts the game with status ACTIVE and moves on with current_position.
