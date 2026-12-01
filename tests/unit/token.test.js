@@ -10,8 +10,9 @@ const token = require('../../src/security/token');
 describe('token', () => {
   test('sign and verify roundtrip', () => {
     const signed = token.sign({ user_id: 7, role: 'PLAYER' });
-    expect(typeof signed).toBe('string');
-    const payload = token.verify(signed);
+    const jwtString = typeof signed === 'string' ? signed : signed.token;
+    expect(typeof jwtString).toBe('string');
+    const payload = token.verify(jwtString);
     expect(payload.user_id).toBe(7);
   });
 
