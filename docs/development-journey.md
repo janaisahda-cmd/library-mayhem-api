@@ -103,7 +103,8 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - How I solved it:
   - Kept a single folded description and valid indentation; validated with the `yaml` package
 - Decision I made and why: Document every real route the app mounts so Swagger matches the running API
-- Next: Live API on Render (line N), then portfolio (O)
+- Deployment: API live on Render at https://library-mayhem-db.onrender.com/api/v1
+- Evidence: check lines N green (README Live API, /health database up, developer janaisahda-cmd)
 
 ## M6 · The SE1 portfolio and the release
 
