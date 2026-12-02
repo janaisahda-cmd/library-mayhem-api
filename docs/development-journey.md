@@ -72,8 +72,38 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - What I would explain to a classmate: The server rejects ACTIVE if the set has zero questions; completion is finished_at when all questions are answered
 
 ## M4 · Automated tests and server preparation
+- Dates worked: November 30 – December 1 2026
+- Goal: Jest tests pass, 15+ tests, jest.mock + supertest, ≥60% line coverage; CORS for the frontend origin
+- What I built:
+  - `npm test` script and `jest.config.js` (ignore kit folder)
+  - Unit tests for scoring, errors, token, password, services (with mocks)
+  - HTTP tests with supertest (health, auth validation, protected routes, openapi)
+  - CORS in `app.js` using `CORS_ORIGINS` from env
+- Evidence: feature/deploy-prep · npm run check lines K and L green (~61% coverage)
+- Problem I hit:
+  - Coverage stuck near 58–59% until service methods were called with mocked repositories
+  - token.sign returns `{ token, expires_in }`, not a bare string
+  - Kit tests under `cs313-weeks12-18-kit/` broke Jest until excluded
+- How I solved it:
+  - Fixed token tests; mocked session/auth/game/user/question services
+  - Added API tests so routes and controllers run under coverage
+- Decision I made and why: Prefer testing services (rules) with mocks over only loading modules; keep example kit tests out of the main run
+- What I would explain to a classmate: 60% is line coverage of `src/`; calling real service functions with mocks raises it faster than smoke requires alone
 
 ## M5 · API documentation and deployment
+- Dates worked: December 1-2 2026
+- Goal: OpenAPI 3 with 15+ operations, Swagger UI at /docs; prepare live deploy
+- What I built:
+  - Mounted `docs.routes.js` so GET /api/v1/openapi.json and /api/v1/docs work
+  - Expanded `src/docs/openapi.yaml` (Hub, accounts, question sets, sessions, gameplay) — 22 operations
+  - Fixed YAML description block so the file parses
+- Evidence: feature/deploy-prep · check lines M green
+- Problem I hit:
+  - YAML parse error when the info description lost its folded-block (`>`) formatting
+- How I solved it:
+  - Kept a single folded description and valid indentation; validated with the `yaml` package
+- Decision I made and why: Document every real route the app mounts so Swagger matches the running API
+- Next: Live API on Render (line N), then portfolio (O)
 
 ## M6 · The SE1 portfolio and the release
 
