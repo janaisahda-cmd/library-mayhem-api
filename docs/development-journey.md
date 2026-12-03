@@ -107,5 +107,9 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - Evidence: check lines N green (README Live API, /health database up, developer janaisahda-cmd)
 
 ## M6 · The SE1 portfolio and the release
+- Dates worked: December 4, 2026
+- Goal: Portfolio docs complete and six diagrams present
+- What I built: data-dictionary, api-reference, technical-spec, user-guide, se2-handoff; diagrams use-case, class, sequence, activity, erd, architecture
+- Evidence: check line O green
 
 ## M7 · The Test Report
