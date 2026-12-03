@@ -1,58 +1,58 @@
-# Technical specification: [Your Game Title] API
+# Technical specification: Library Mayhem API
 
-Version [x.y.z], SE1 final build. Developer: [Your full name] ([your GitHub username]), BSCS [3-1 or 3-2]. Group: [Group name].
+Version 1.0.0, SE1 final build. Developer: Janaisah Dormiendo Amatonding (janaisahda-cmd), BSCS 3-2. Group: Team 12.
 
 ## 1. Purpose and scope
 
-[Your description: what the game is, who plays it, who hosts it, what the Library Game Hub reads. Say what SE1 covers (the backend) and what SE2 will add (the frontend).]
+Library Mayhem is a fast-paced library quiz. Hosts create question sets; players join with a code and answer under a time limit. The Library Game Hub reads /health, /game-info, and /results. SE1 covers this backend API only. SE2 will build the frontend client.
 
 ## 2. Architecture
 
 ![Architecture](diagrams/architecture.png)
 
-[Your description: the path of one request through your middleware and layers.]
+A request goes through middleware, then layers:
 
 | Layer | Folder | Responsibility | Never |
-|---|---|---|---|
-| Routes | `src/routes` | [Your description] | [Your description] |
-| Validators | `src/validators` | [Your description] | [Your description] |
-| Controllers | `src/controllers` | [Your description] | [Your description] |
-| Services | `src/services` | [Your description] | [Your description] |
-| Repositories | `src/repositories` | [Your description] | [Your description] |
-| Models | `src/models` | [Your description] | [Your description] |
+|-------|--------|----------------|-------|
+| Routes | `src/routes` | Map URLs to controllers | Business rules |
+| Validators | `src/validators` | Shape of body and query | Database reads |
+| Controllers | `src/controllers` | HTTP in/out | SQL |
+| Services | `src/services` | Rules and status machine | Express objects |
+| Repositories | `src/repositories` | Database access | HTTP status codes |
+| Models | `src/models` | Sequelize table mapping | Routes |
 
 ## 3. Data
 
-[Your description: how many tables, and a link to data-dictionary.md.]
+Seven tables: users, question_sets, questions, choices, game_sessions, players, answers. Full columns and keys are in [data-dictionary.md](data-dictionary.md).
 
 ![ERD](diagrams/erd.png)
 
-[Your description: the rules your database enforces by itself (UNIQUE, CHECK, foreign keys) and which code each becomes in constraint-map.js.]
+The database enforces uniqueness (school_id, email, session code, one seat per user per session, one answer per player per question) and foreign keys. Application rules that the DB cannot express live in services and in constraint mapping.
 
 ## 4. Security
 
 | Concern | Decision |
-|---|---|
-| Passwords | [Your description] |
-| Login and tokens | [Your description] |
-| Roles | [Your description] |
-| Input | [Your description] |
-| Your game's trust boundary | [Your description: what the server decides instead of the client] |
-| Browsers (CORS) | [Your description] |
-| The Hub | [Your description] |
+|---------|----------|
+| Passwords | bcrypt hash only; never returned in JSON |
+| Login and tokens | JWT Bearer; same 401 for unknown school ID and wrong password |
+| Roles | Register always creates PLAYER; ADMIN changes roles |
+| Input | express-validator on requests; services enforce ownership |
+| Game trust boundary | Server clock and scoring; client never sends is_correct on play |
+| Browsers (CORS) | Only origins listed in CORS_ORIGINS |
+| The Hub | /results requires X-Hub-Key |
 
 ## 5. Quality
 
-[Your description: number of Jest tests (unit and HTTP), line coverage, the Postman run (requests and tests), the automatic check.]
+Jest runs unit and HTTP tests (87+ tests, jest.mock and supertest). Line coverage is above 60% of `src`. Postman collection has 45+ requests and plays a full game. `npm run check` is the class scorecard.
 
 ## 6. Deployment
 
-[Your description: Render web service and database, the start command, the live address, the free-plan limits.]
+Render free web service plus PostgreSQL. Build runs install, migrate, and seed. Start command is `npm start`. Live API: https://library-mayhem-db.onrender.com/api/v1. Free plan may sleep after idle (first request can be slow).
 
 ## 7. Decisions and their reasons
 
 | Decision | Reason | Alternative not taken |
-|---|---|---|
-| [Your decision] | [Your reason] | [Your alternative] |
-| [Your decision] | [Your reason] | [Your alternative] |
-| [Your decision] | [Your reason] | [Your alternative] |
+|----------|--------|------------------------|
+| Layered services over fat controllers | Rules stay testable without HTTP | Business logic in controllers |
+| Server-made join codes | Codes must not be guessable or duplicated by hosts | Host-chosen codes |
+| Completion via finished_at when all questions answered | Matches Hub results contract | Client-reported “done” flag |
