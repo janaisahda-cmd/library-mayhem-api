@@ -113,3 +113,11 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 - Evidence: check line O green
 
 ## M7 · The Test Report
+
+- Dates worked: December 4, 2026
+- Goal: Prove the API with the class Test Report template (sections 1–11)
+- What I built: filled build info, test plan, manual cases, collection/newman results, Jest and coverage notes, Swagger and security checks, live Render smoke notes, defect log, conclusion
+- Evidence: CS313_BSCS3-2_Amatonding_TestReport.pdf; release v1.0.0; npm run check A–O green
+- Problem I hit: live seed passwords differed from local, so register+login on Render was used for live evidence; full gameplay rejoin was evidenced by the Postman collection (line J)
+- How I solved it: registered a live player account for 201/200 evidence; kept collection results for end-to-end game flow
+- Decision I made and why: Prefer honest “verified in collection / check” notes over inventing live runs I did not repeat
